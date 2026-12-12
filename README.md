@@ -4,7 +4,7 @@
 
 A lightweight native Windows text editor built in Rust.
 
-**Source version: 0.2.1**
+**Source version: 0.2.5**
 
 ## Security advisory
 
@@ -12,6 +12,10 @@ A lightweight native Windows text editor built in Rust.
 > Microsoft Defender reportedly flagged the v0.2.0 installer. SmartScreen may also warn about unsigned releases. We are actively investigating the issue and exploring code signing and Microsoft's file review process. Microsoft has not confirmed a false positive. Do not run flagged files or disable your security protections. Check this page for updates.
 
 [Microsoft file submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission) · [GitHub Releases](https://github.com/orbitzxofc123/rust-notepad/releases)
+
+## What's new in v0.2.5
+
+- View > Font Lab: download Inter, Roboto, Open Sans, Lato or Fira Code; import compatible TTF/OTF fonts; switch between cached fonts offline. Selected editor font is remembered. Browse the full Google Fonts site to download additional font files for import. Fonts affect display only, not plain-text file contents.
 
 ## What's new in v0.2.1
 

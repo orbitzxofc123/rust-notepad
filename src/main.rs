@@ -1,6 +1,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod updater;
+mod font_lab;
 use eframe::egui;
 use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 use std::{fs, path::PathBuf, time::{Duration, Instant}};
@@ -49,6 +50,7 @@ fn main() -> eframe::Result<()> {
         }
         let icon = app_icon();
         app.logo = Some(cc.egui_ctx.load_texture("rusty-logo", egui::ColorImage::from_rgba_unmultiplied([icon.width as usize, icon.height as usize], &icon.rgba), egui::TextureOptions::LINEAR));
+        app.fonts.restore(&cc.egui_ctx);
         app.splash_start = Instant::now();
         Ok(Box::new(app))
     }))
@@ -65,6 +67,7 @@ struct Notepad {
     dark: bool,
     wrap: bool,
     font_size: f32,
+    fonts: font_lab::FontLab,
     focus_editor: bool,
     allow_close: bool,
     status: String,
@@ -81,6 +84,7 @@ impl Default for Notepad {
             docs: vec![Document::new(0)], active: 0, next_id: 1,
             logo: None, splash_start: Instant::now(), security_notice_open: true, started_updates: false,
             dark: false, wrap: true, font_size: 16.0, focus_editor: true,
+            fonts: font_lab::FontLab::default(),
             allow_close: false, status: "Ready".into(),
             update_task: None, update_available: None, update_message: String::new(),
             update_window: false, downloaded_installer: None,
@@ -344,6 +348,8 @@ impl eframe::App for Notepad {
                     ui.separator();
                     ui.add(egui::Slider::new(&mut self.font_size, 10.0..=32.0).text("Font size"));
                     if ui.button("Reset zoom").clicked() { self.font_size = 16.0; }
+                    ui.separator();
+                    if ui.button("Font Lab...").clicked() { self.fonts.open = true; ui.close(); }
                 });
             });
         });
@@ -389,6 +395,8 @@ impl eframe::App for Notepad {
             });
         });
 
+        self.fonts.show(ctx);
+        let editor_font = self.fonts.font_id(self.font_size);
         egui::CentralPanel::default().show(ctx, |ui| {
             let size = ui.available_size();
             egui::ScrollArea::new([!self.wrap, true]).auto_shrink([false, false]).show(ui, |ui| {
@@ -397,7 +405,7 @@ impl eframe::App for Notepad {
                 let doc = &mut self.docs[self.active];
                 let response = ui.add(egui::TextEdit::multiline(&mut doc.text)
                     .id(egui::Id::new(("editor", doc.id)))
-                    .font(egui::FontId::monospace(self.font_size))
+                    .font(editor_font.clone())
                     .desired_width(width).desired_rows(rows).frame(false));
                 if self.focus_editor { response.request_focus(); self.focus_editor = false; }
                 if response.changed() { self.status = "Editing".into(); }
