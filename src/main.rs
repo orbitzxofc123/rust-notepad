@@ -407,3 +407,29 @@ impl eframe::App for Notepad {
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(format!("{}{} - Rusty Notepad", if self.docs[self.active].dirty() { "*" } else { "" }, self.name())));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn independent_tabs_preserve_content_and_identity() {
+        let mut app = Notepad::default();
+        app.docs[0].text = "First document".into();
+        app.new_document();
+        app.docs[1].text = "Second document".into();
+        assert_eq!(app.docs[0].text, "First document");
+        assert_ne!(app.docs[0].id, app.docs[1].id);
+        assert!(app.dirty());
+    }
+    #[test]
+    fn closing_clean_tabs_leaves_an_editor() {
+        let mut app = Notepad::default();
+        app.new_document();
+        app.close_tab(0);
+        assert_eq!(app.docs.len(), 1);
+        assert_eq!(app.active, 0);
+        app.close_tab(0);
+        assert_eq!(app.docs.len(), 1);
+        assert!(!app.dirty());
+    }
+}
