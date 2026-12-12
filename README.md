@@ -1,38 +1,29 @@
-# Rust Notepad 0.2.0
+# Rusty Notepad
 
-Native Windows text editor with GitHub release updates. This source is configured for the proposed public repository `orbitzxofc123/rust-notepad`. That repository must be created before the update check works.
+<img src="assets/rusty-notepad.png" alt="Rusty Notepad logo" width="96">
 
-## First publication (one time)
+A lightweight native Windows text editor built in Rust.
 
-Install Git and GitHub CLI from a PowerShell window:
+**Source version: 0.2.1**
 
-```powershell
-winget install --id Git.Git -e
-winget install --id GitHub.cli -e
-```
+## Security advisory
 
-Close PowerShell, extract this archive to a fresh folder, and double-click `setup-github.bat`. Sign into GitHub in the browser if prompted. Review the public-source notice and type YES if you want to publish. The script creates a new public repo, pushes the listed source files, and pushes tag `v0.2.0`. No personal text documents are included. If a repository already exists the script stops rather than changing it. If a script execution policy blocks the script, open the script for review and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-github.ps1` from the extracted project folder; this applies to that process only.
+> [!IMPORTANT]
+> Microsoft Defender reportedly flagged the v0.2.0 installer. SmartScreen may also warn about unsigned releases. We are actively investigating the issue and exploring code signing and Microsoft's file review process. Microsoft has not confirmed a false positive. Do not run flagged files or disable your security protections. Check this page for updates.
 
-GitHub Actions builds the Windows installer and attaches it to a release. Check the Actions tab for build errors. The installer will appear at `https://github.com/orbitzxofc123/rust-notepad/releases/latest` after a successful workflow. Run it once to install this update-enabled version over the existing installer-based version.
+[Microsoft file submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission) · [GitHub Releases](https://github.com/orbitzxofc123/rust-notepad/releases)
 
-## Updating from Notepad
+## What's new in v0.2.1
 
-Notepad checks for a newer stable version when it opens. Help > Check for updates also checks manually. The update is downloaded only after consent, and its size and SHA-256 digest are checked using GitHub release metadata. Installation is a separate confirmation. Save any open work; the app exits and runs the normal Inno Setup installer. A cancelled installation leaves the previous version in place in ordinary circumstances. The downloaded installer is kept in a uniquely named temp folder. This project does not have Authenticode signing; Windows may warn, and SHA-256 verification is not independent publisher authentication. Protect the release account with MFA. Never run an installer if you do not trust its publisher.
+- New Rusty Notepad name and logo, including Windows executable and setup icons.
+- Three-second branded startup screen and security advisory on each launch while the issue remains unresolved.
+- Multiple tabs, new-tab and close-tab shortcuts (Ctrl+T and Ctrl+W), multi-file opening, and per-document unsaved-change prompts.
+- In-app updates with verification and confirmation.
 
-## Publishing later versions
+## Updating
 
-Edit the source, increment the package version in Cargo.toml, commit the changes to main, then push a matching version tag. For example `v0.2.1` for version `0.2.1`:
+Open Help > Check for updates, or use the automatic startup check. If a stable release is available, approve the download and choose Apply update to existing app. The installer is verified against the GitHub release size and SHA-256 digest, which is not independent publisher authentication. The app checks for unsaved changes across all tabs, closes, and opens the installer. The original installer ID and installation directory are retained so the existing installation is updated in place, not replaced with a separate copy. Do not proceed if security software flags the file.
 
-```powershell
-git add Cargo.toml src installer.iss
-git commit -m "Notepad 0.2.1"
-git push origin main
-git tag v0.2.1
-git push origin v0.2.1
-```
+## Build and publish
 
-GitHub Actions builds and publishes the release automatically. A manual workflow dispatch also works on a selected branch, but it rejects an existing version. Do not reuse a release version. If using the ChatGPT GitHub connector for future edits, ask it to update this repo and publish a matching tag if supported, or push the tag locally.
-
-## Local build
-
-Run `cargo run` for development, or install Inno Setup and double-click `build-installer.bat` for a local installer. Release workflow determines version directly from Cargo.toml. The project was not compiled or tested in the preparation environment; the Windows Actions build is the first integration test.
+Run `cargo run` for development. Use `cargo test --release` to test. Install Inno Setup and run `build-installer.bat` for a local installer. To publish a release, increment Cargo.toml, commit, and push a matching tag, or run the existing Build Windows installer and publish release workflow manually from the Actions tab. Keep the release asset named Notepad-Setup.exe for compatibility with installed versions. Review security findings before publishing or installing.

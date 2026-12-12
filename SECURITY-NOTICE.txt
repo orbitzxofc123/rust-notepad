@@ -1,0 +1,5 @@
+Windows Security Advisory
+
+Microsoft Defender reportedly flagged the v0.2.0 installer. SmartScreen may also warn about unsigned releases. We are investigating and exploring code signing and Microsoft's file review process. A false positive has not been confirmed. Do not run flagged files or disable security protection.
+
+https://github.com/orbitzxofc123/rust-notepad#security-advisory
